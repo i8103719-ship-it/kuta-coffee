@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Одиночная сборка (index + style + script в одном файле) для быстрого просмотра. Редактируйте исходные три файла. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eadc">
+  <title>KUTA COFFEE — кофейня в Кутаиси</title>
+  <meta name="description" content="KUTA COFFEE — уютная кофейня в Кутаиси. Демонстрационный сайт вымышленной кофейни.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* KUTA COFFEE — цвета и скругления меняются здесь, в блоке :root */
+:root{
+  --bg:#f3eadc; --bg-soft:#eadcc8; --card:#fffdf9; --line:#dccab3;
+  --dark:#2a1c14; --text:#47362b; --muted:#7d6a5c; --coffee:#7a5338;
+  --radius:20px;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--dark)}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.5vw,3.3rem);line-height:1.1;margin-bottom:18px}
+h3{font-size:1.5rem;line-height:1.2}
+:focus-visible{outline:2px solid var(--coffee);outline-offset:3px}
+.container{width:min(1120px,100% - 40px);margin-inline:auto}
+.muted{color:var(--muted)}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 32px;border-radius:999px;background:var(--dark);border:1.5px solid var(--dark);color:#fff;font-weight:500;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{background:var(--coffee);border-color:var(--coffee);transform:translateY(-2px);box-shadow:0 10px 24px rgba(122,83,56,.3)}
+
+/* Шапка */
+.header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.header.scrolled{background:rgba(243,234,220,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--serif);font-weight:600;font-size:1.4rem;letter-spacing:.16em;color:var(--dark)}
+.nav{display:flex;gap:36px}
+.nav a{position:relative;padding:6px 0;font-size:.95rem;font-weight:500}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:var(--coffee);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover::after{transform:scaleX(1)}
+.burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:7px}
+.burger span{width:24px;height:2px;border-radius:2px;background:var(--dark);transition:transform .3s}
+.burger[aria-expanded="true"] span:first-child{transform:translateY(4.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+
+/* Главный экран */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px}
+.hero__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.lead{max-width:30em;margin:24px 0 36px;font-size:1.12rem;color:var(--muted)}
+.photo{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#dcc7ac,#a9744f)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo img.is-broken{opacity:0}
+.hero__photo{aspect-ratio:4/5;border-radius:240px 240px 28px 28px}
+
+/* Разделы */
+.section{padding:110px 0}
+.section--soft{background:var(--bg-soft)}
+.section__head{max-width:560px;margin-bottom:48px}
+.about__grid,.contacts__grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about__photo{aspect-ratio:1/1.1;border-radius:28px 28px 240px 28px}
+.about__grid p+p{margin-top:14px}
+
+/* Меню */
+.menu__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{padding:30px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);transition:transform .35s,box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--coffee);box-shadow:0 18px 36px rgba(74,48,30,.14)}
+.card__top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+.price{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--coffee);white-space:nowrap}
+.card p{font-size:.95rem;color:var(--muted)}
+
+/* Галерея */
+.gallery__grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:220px;gap:16px}
+.gallery__grid .photo{border-radius:var(--radius)}
+.gallery__grid img{transition:transform .7s}
+.gallery__grid .photo:hover img{transform:scale(1.06)}
+.gallery__grid .photo:nth-child(1){grid-row:span 2}
+.gallery__grid .photo:nth-child(4),.gallery__grid .photo:nth-child(6){grid-column:span 2}
+
+/* Контакты */
+.contacts__grid .btn{margin-top:28px}
+.info{display:grid;gap:14px}
+.info li{display:flex;gap:18px;align-items:flex-start;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bg);color:var(--coffee)}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.info h3{margin-bottom:2px}
+.info p{font-size:.95rem;color:var(--muted)}
+.info a:hover{color:var(--coffee)}
+
+/* Подвал */
+.footer{padding:56px 0 32px;background:var(--dark);color:#cbb9a6}
+.footer .logo{color:#fff}
+.footer__inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}
+.footer__nav{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.92rem}
+.footer__nav a:hover{color:#fff}
+.footer__copy{width:100%;margin-top:8px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:.85rem;color:#9a8878}
+
+/* Анимация появления при прокрутке (включается скриптом) */
+.js .reveal{opacity:0}
+.js .reveal.visible{opacity:1;animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+
+
+/* 3D-сцена: объекты реагируют на прокрутку страницы */
+.scene3d{position:relative;overflow:hidden;padding:90px 0 110px;background:radial-gradient(ellipse at 50% 45%,#fffaf1 0%,var(--bg) 68%);perspective:1100px}
+.scene3d__head{max-width:650px;margin:0 auto 34px;text-align:center;position:relative;z-index:2}
+.scene3d__stage{position:relative;max-width:1000px;height:390px;margin:auto;perspective:1100px;transform-style:preserve-3d}
+.scene3d__object{position:absolute;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 28px 22px rgba(61,38,22,.18))}
+.scene3d__cup{width:290px;left:50%;top:5px;margin-left:-145px;z-index:3}
+.scene3d__beans{width:230px;left:7%;top:115px;z-index:2}
+.scene3d__pour{width:245px;right:5%;top:90px;z-index:1}
+.scene3d__object svg{width:100%;height:auto;overflow:visible}
+.scene3d__hint{text-align:center;color:var(--muted);font-size:.9rem;margin-top:4px}
+@media(max-width:700px){.scene3d{padding:70px 0}.scene3d__stage{height:330px}.scene3d__cup{width:220px;margin-left:-110px;top:30px}.scene3d__beans{width:145px;left:0;top:145px}.scene3d__pour{width:155px;right:0;top:135px}}
+@media(prefers-reduced-motion:reduce){.scene3d__object{transform:none!important}}
+
+/* Планшеты и телефоны */
+@media (max-width:860px){
+  .hero{padding:110px 0 60px}
+  .hero__grid,.about__grid,.contacts__grid{grid-template-columns:1fr;gap:40px}
+  .hero__photo,.about__photo{width:100%;max-width:460px;margin-inline:auto}
+  .section{padding:80px 0}
+  .burger{display:flex}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--card);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
+  .nav.is-open{opacity:1;visibility:visible;transform:none}
+  .nav a{padding:15px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .nav a:last-child{border-bottom:0}
+  .nav a::after{display:none}
+}
+@media (max-width:600px){
+  .gallery__grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;gap:12px}
+  .gallery__grid .photo:nth-child(n){grid-row:auto;grid-column:auto}
+}
+
+/* Уважаем настройку «уменьшить движение» */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1}
+  .js .reveal.visible{animation:none}
+}
+</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a1c14'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f3eadc' font-family='Georgia,serif'%3EK%3C/text%3E%3C/svg%3E">
+  <!-- Анимации включаются, только если script.js действительно отработал.
+       Если он не загрузился, через 2 секунды весь контент просто показывается. -->
+  <script>
+    var root = document.documentElement;
+    root.classList.add('js');
+    setTimeout(function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); }, 2000);
+  </script>
+</head>
+<body id="top">
+
+  <!-- ШАПКА -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">KUTA COFFEE</a>
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <a href="#about">О кофейне</a>
+        <a href="#menu">Меню</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="reveal">
+          <h1>Твой уютный уголок в Кутаиси</h1>
+          <p class="lead">Свежеобжаренный кофе, тёплый свет и неспешные разговоры. Заходи на чашку — а останешься на весь вечер.</p>
+          <a href="#menu" class="btn">Посмотреть меню</a>
+        </div>
+        <!-- Чтобы заменить фото: поменяйте ссылку в src -->
+        <figure class="photo hero__photo reveal" style="--d:.15s">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=75&auto=format&fit=crop" alt="Чашка свежесваренного кофе">
+        </figure>
+      </div>
+    </section>
+
+
+
+    <!-- 3D-ОБЪЕКТЫ: вращение и движение при прокрутке -->
+    <section class="scene3d" id="scene3d" aria-label="3D-анимация кофе">
+      <div class="container">
+        <div class="scene3d__head reveal">
+          <h2>Кофе, который оживает</h2>
+          <p class="muted">Прокручивай страницу — объекты вращаются, приближаются и меняют положение.</p>
+        </div>
+        <div class="scene3d__stage" id="scene3dStage">
+          <div class="scene3d__object scene3d__beans" data-depth="-1">
+            <svg viewBox="0 0 260 220" role="img" aria-label="Объёмные кофейные зёрна">
+              <defs><linearGradient id="beanA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b98554"/><stop offset=".48" stop-color="#704326"/><stop offset="1" stop-color="#321b10"/></linearGradient><linearGradient id="beanB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d2a071"/><stop offset=".5" stop-color="#86532f"/><stop offset="1" stop-color="#3b2115"/></linearGradient></defs>
+              <g transform="rotate(-28 90 110)"><ellipse cx="90" cy="110" rx="48" ry="70" fill="url(#beanA)"/><path d="M91 42 C54 83 65 134 91 178 C116 136 126 83 91 42Z" fill="none" stroke="#d5a477" stroke-width="5" opacity=".75"/><ellipse cx="78" cy="78" rx="12" ry="25" fill="#fff" opacity=".12"/></g>
+              <g transform="rotate(31 174 105)"><ellipse cx="174" cy="105" rx="43" ry="64" fill="url(#beanB)"/><path d="M174 43 C143 82 150 131 174 169 C198 132 205 82 174 43Z" fill="none" stroke="#e0b58c" stroke-width="4" opacity=".7"/><ellipse cx="162" cy="75" rx="10" ry="22" fill="#fff" opacity=".13"/></g>
+            </svg>
+          </div>
+          <div class="scene3d__object scene3d__cup" data-depth="0">
+            <svg viewBox="0 0 340 360" role="img" aria-label="Объёмная чашка капучино">
+              <defs><linearGradient id="cupBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf8"/><stop offset=".48" stop-color="#e8d8c5"/><stop offset="1" stop-color="#aa8a70"/></linearGradient><linearGradient id="coffeeTop" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#d6a477"/><stop offset=".55" stop-color="#8c5635"/><stop offset="1" stop-color="#4b2b1b"/></linearGradient><radialGradient id="foam"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#d9b995"/></radialGradient></defs>
+              <ellipse cx="167" cy="320" rx="112" ry="19" fill="#4b2b1b" opacity=".13"/>
+              <path d="M245 128 C315 102 324 205 249 219" fill="none" stroke="#b99b80" stroke-width="27"/><path d="M245 128 C297 112 303 190 249 202" fill="none" stroke="#f4e8d8" stroke-width="13"/>
+              <path d="M48 117 Q165 91 267 117 L247 276 Q164 315 68 276Z" fill="url(#cupBody)" stroke="#b99b80" stroke-width="4"/>
+              <ellipse cx="158" cy="119" rx="110" ry="34" fill="#d2b99f"/><ellipse cx="158" cy="113" rx="99" ry="27" fill="url(#coffeeTop)"/>
+              <ellipse cx="158" cy="111" rx="74" ry="18" fill="url(#foam)"/>
+              <path d="M158 96 C132 105 132 122 158 128 C184 122 184 105 158 96 M158 100 C144 109 146 118 158 122 C170 118 172 109 158 100" fill="#9a6746" opacity=".9"/>
+              <path d="M85 151 Q160 169 246 149" fill="none" stroke="#fff" stroke-width="7" opacity=".35"/>
+              <ellipse cx="158" cy="278" rx="91" ry="17" fill="#8b6a50" opacity=".22"/>
+              <path d="M83 293 Q158 319 234 292" fill="none" stroke="#fff" stroke-width="5" opacity=".35"/>
+            </svg>
+          </div>
+          <div class="scene3d__object scene3d__pour" data-depth="1">
+            <svg viewBox="0 0 280 260" role="img" aria-label="Всплеск кофе и кофейные капли">
+              <defs><linearGradient id="splash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d49a65"/><stop offset=".5" stop-color="#8b512d"/><stop offset="1" stop-color="#472616"/></linearGradient></defs>
+              <path d="M40 165 C13 130 54 119 71 145 C60 92 100 80 111 130 C127 62 164 79 153 133 C188 91 218 116 185 153 C239 128 256 166 205 181 C235 213 197 237 166 204 C142 251 111 225 128 194 C83 228 55 202 91 178 C57 196 28 190 40 165Z" fill="url(#splash)"/>
+              <path d="M70 155 Q106 117 117 157 T165 156 T204 163" fill="none" stroke="#e6b17d" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+              <circle cx="48" cy="77" r="13" fill="#9a6038"/><circle cx="224" cy="73" r="9" fill="#b87949"/><circle cx="232" cy="211" r="7" fill="#754326"/><ellipse cx="83" cy="45" rx="7" ry="12" fill="#c58b5b"/>
+            </svg>
+          </div>
+        </div>
+        <p class="scene3d__hint">Прокрутка страницы управляет движением объектов</p>
+      </div>
+    </section>
+
+    <!-- О КОФЕЙНЕ -->
+    <section class="section" id="about">
+      <div class="container about__grid">
+        <figure class="photo about__photo reveal">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=75&auto=format&fit=crop" alt="Светлый интерьер кофейни" loading="lazy">
+        </figure>
+        <div class="reveal">
+          <h2>Маленькая кофейня с большим сердцем</h2>
+          <p>KUTA COFFEE родилась из простой идеи: в Кутаиси должно быть место, где кофе варят с вниманием, а время течёт медленнее. Мы выбираем зёрна у небольших обжарщиков и готовим каждый напиток вручную.</p>
+          <p>У нас рады студентам с ноутбуками, друзьям после прогулки по городу и всем, кто хочет побыть наедине с хорошей чашкой.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- МЕНЮ: чтобы добавить напиток, скопируйте целый блок <article> -->
+    <section class="section section--soft" id="menu">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>Меню</h2>
+          <p class="muted">Цены указаны в лари (₾). Меню демонстрационное.</p>
+        </div>
+        <div class="menu__grid">
+          <article class="card reveal">
+            <div class="card__top"><h3>Эспрессо</h3><span class="price">6 ₾</span></div>
+            <p>Плотный и насыщенный, с нотами тёмного шоколада.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__top"><h3>Американо</h3><span class="price">7 ₾</span></div>
+            <p>Мягкий и чистый вкус для долгой неспешной беседы.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__top"><h3>Капучино</h3><span class="price">9 ₾</span></div>
+            <p>Бархатная молочная пена и сбалансированный эспрессо.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__top"><h3>Флэт уайт</h3><span class="price">10 ₾</span></div>
+            <p>Двойной эспрессо с шелковистым тёплым молоком.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__top"><h3>Кофе на песке</h3><span class="price">8 ₾</span></div>
+            <p>Традиционная заварка в турке на горячем песке.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__top"><h3>Колд брю</h3><span class="price">11 ₾</span></div>
+            <p>Двенадцать часов холодной экстракции: лёгкий и свежий.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>Галерея</h2>
+          <p class="muted">Свет, дерево и аромат свежего кофе.</p>
+        </div>
+        <div class="gallery__grid">
+          <figure class="photo reveal"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=70&auto=format&fit=crop" alt="Кофе и зёрна на столе" loading="lazy"></figure>
+          <figure class="photo reveal"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=70&auto=format&fit=crop" alt="Кофе в чашке" loading="lazy"></figure>
+          <figure class="photo reveal"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=70&auto=format&fit=crop" alt="Зал кофейни" loading="lazy"></figure>
+          <figure class="photo reveal"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=70&auto=format&fit=crop" alt="Интерьер кофейни" loading="lazy"></figure>
+          <figure class="photo reveal"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=70&auto=format&fit=crop" alt="Латте с рисунком на пене" loading="lazy"></figure>
+          <figure class="photo reveal"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=800&q=70&auto=format&fit=crop" alt="Эспрессо" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ (все данные — демонстрационные) -->
+    <section class="section section--soft" id="contacts">
+      <div class="container contacts__grid">
+        <div class="reveal">
+          <h2>Ждём тебя в гости</h2>
+          <p class="muted">Все данные на этой странице — демонстрационные заглушки, а не реальные контакты.</p>
+          <a class="btn" href="https://example.com/kuta-coffee-demo" target="_blank" rel="noopener" title="Демонстрационная ссылка">Написать нам</a>
+        </div>
+        <ul class="info reveal">
+          <li>
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><h3>Адрес</h3><p>ул. Демонстрационная, 00, Кутаиси<br>(адрес-заглушка)</p></div>
+          </li>
+          <li>
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+            <div><h3>Телефон</h3><p><a href="tel:+995000000000">+995 000 00 00 00</a><br>(номер-заглушка)</p></div>
+          </li>
+          <li>
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h3>Часы работы</h3><p>Пн–Пт: 08:00–21:00<br>Сб–Вс: 09:00–22:00<br>(демо-расписание)</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo">KUTA COFFEE</a>
+      <nav class="footer__nav" aria-label="Ссылки в подвале">
+        <a href="#about">О кофейне</a>
+        <a href="#menu">Меню</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <p class="footer__copy">© <span id="year">2026</span> KUTA COFFEE. Демонстрационный сайт вымышленной кофейни.</p>
+    </div>
+  </footer>
+
+<script>
+// KUTA COFFEE — скрипты сайта
+
+const header = document.querySelector('.header');
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+
+// 1. Мобильное меню: открыть / закрыть
+function setMenu(open) {
+  nav.classList.toggle('is-open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+}
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false); });
+
+// 2. Шапка получает фон, когда страницу прокрутили
+function onScroll() {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// 3. Плавное появление блоков при прокрутке
+const items = document.querySelectorAll('.reveal');
+
+// небольшая задержка между карточками в одной сетке
+document.querySelectorAll('.menu__grid, .gallery__grid').forEach(grid => {
+  grid.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.setProperty('--d', (i % 3) * 0.12 + 's');
+  });
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => observer.observe(el));
+} else {
+  items.forEach(el => el.classList.add('visible')); // старые браузеры: просто показываем всё
+}
+
+// 4. Если фото не загрузилось, остаётся красивый бежево-кофейный фон
+document.querySelectorAll('.photo img').forEach(img => {
+  const markBroken = () => img.classList.add('is-broken');
+  img.addEventListener('error', markBroken);
+  if (img.complete && img.naturalWidth === 0) markBroken();
+});
+
+
+
+// 6. Псевдо-3D анимация объектов от положения прокрутки
+const scene = document.getElementById('scene3d');
+const sceneObjects = scene ? scene.querySelectorAll('.scene3d__object') : [];
+let sceneTicking = false;
+function updateScene3D(){
+  if (!scene || !sceneObjects.length) return;
+  const rect = scene.getBoundingClientRect();
+  const span = rect.height + window.innerHeight;
+  const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / span));
+  sceneObjects.forEach((el, index) => {
+    const depth = Number(el.dataset.depth || 0);
+    const rotateY = (progress - .5) * (depth === 0 ? 34 : 65) * (depth || (index === 1 ? 1 : depth));
+    const rotateX = (progress - .5) * (index === 1 ? -18 : 24);
+    const moveY = (progress - .5) * (index === 1 ? -95 : (depth < 0 ? 125 : -125));
+    const moveX = (progress - .5) * (depth * 75);
+    const scale = index === 1 ? .88 + progress * .25 : .82 + Math.sin(progress * Math.PI) * .24;
+    el.style.transform = `translate3d(${moveX}px, ${moveY}px, ${depth * 55}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${(progress - .5) * depth * 22}deg) scale(${scale})`;
+  });
+  sceneTicking = false;
+}
+function requestScene3D(){ if (!sceneTicking) { sceneTicking = true; requestAnimationFrame(updateScene3D); } }
+window.addEventListener('scroll', requestScene3D, {passive:true});
+window.addEventListener('resize', requestScene3D);
+requestScene3D();
+
+// 5. Текущий год в подвале
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// Всё настроено без ошибок: сообщаем странице (см. <script> в <head> файла index.html)
+document.documentElement.classList.add('js-ready');
+</script>
+</body>
+</html>
